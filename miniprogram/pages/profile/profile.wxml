@@ -1,0 +1,70 @@
+<view class="container">
+  <view class="profile-header">
+    <image class="avatar" src="{{user.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+    <text class="nickname">{{user.nickname}}</text>
+    <text class="join-time">学习 {{joinDays}} 天</text>
+  </view>
+
+  <view class="stats-card card">
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-value">{{totalWords}}</text>
+        <text class="stat-label">已学单词</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{correctRate}}%</text>
+        <text class="stat-label">正确率</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{streak}}</text>
+        <text class="stat-label">连续天数</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="today-card card">
+    <view class="card-title">今日数据</view>
+    <view class="today-stats">
+      <view class="today-item">
+        <text class="today-value">{{todayWords}}</text>
+        <text class="today-label">学习词数</text>
+      </view>
+      <view class="today-item">
+        <text class="today-value correct">{{todayCorrect}}</text>
+        <text class="today-label">正确数</text>
+      </view>
+      <view class="today-item">
+        <text class="today-value">{{todayWords > 0 ? Math.round(todayCorrect / todayWords * 100) : 0}}%</text>
+        <text class="today-label">正确率</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="level-progress-card card">
+    <view class="card-title">等级进度</view>
+    <view class="level-list">
+      <view class="level-item" wx:for="{{levelStats}}" wx:key="level">
+        <view class="level-header">
+          <text class="level-name" style="color: {{item.level === 'N5' ? '#4facfe' : item.level === 'N4' ? '#43e97b' : item.level === 'N3' ? '#fa709a' : item.level === 'N2' ? '#f093fb' : '#ff9a9e'}}">{{item.level}}</text>
+          <text class="level-detail">{{item.learned}}/{{item.total}} ({{item.mastered}}已掌握)</text>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{item.total > 0 ? (item.learned / item.total * 100) : 0}}%; background: linear-gradient(90deg, {{item.level === 'N5' ? '#4facfe' : item.level === 'N4' ? '#43e97b' : item.level === 'N3' ? '#fa709a' : item.level === 'N2' ? '#f093fb' : '#ff9a9e'}} 0%, {{item.level === 'N5' ? '#00f2fe' : item.level === 'N4' ? '#38f9d7' : item.level === 'N3' ? '#fee140' : item.level === 'N2' ? '#f5576c' : '#fda085'}} 100%)"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="actions-card card">
+    <view class="action-item" bindtap="goToAbout">
+      <text class="action-text">关于小程序</text>
+      <text class="action-arrow">›</text>
+    </view>
+    <view class="action-item danger" bindtap="resetProgress">
+      <text class="action-text">重置学习进度</text>
+      <text class="action-arrow">›</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,177 @@
+.header {
+  padding: 40rpx 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.greeting {
+  display: flex;
+  flex-direction: column;
+}
+
+.greeting-text {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.streak-badge {
+  font-size: 24rpx;
+  color: #ff6b6b;
+  margin-top: 8rpx;
+}
+
+.level-indicator {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 12rpx 24rpx;
+  border-radius: 30rpx;
+}
+
+.current-level {
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.today-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+
+.today-card .card-title {
+  color: #fff;
+  opacity: 0.9;
+}
+
+.today-card .stat-item {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.today-card .stat-value {
+  color: #fff;
+}
+
+.today-card .stat-label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.start-btn {
+  margin-top: 30rpx;
+  background: #fff;
+  color: #667eea;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.2);
+}
+
+.quick-actions {
+  margin-bottom: 30rpx;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  transition: transform 0.2s;
+}
+
+.action-item:active {
+  transform: scale(0.98);
+}
+
+.action-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  margin-right: 24rpx;
+}
+
+.wrong-icon {
+  background: #fff5f5;
+}
+
+.levels-icon {
+  background: #f0f9ff;
+}
+
+.action-info {
+  flex: 1;
+}
+
+.action-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+}
+
+.action-count {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.action-arrow {
+  font-size: 40rpx;
+  color: #ccc;
+}
+
+.level-list {
+  margin-top: 20rpx;
+}
+
+.level-item {
+  margin-bottom: 24rpx;
+}
+
+.level-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.level-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.level-count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.stats-summary {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 40rpx 20rpx;
+}
+
+.summary-item {
+  text-align: center;
+}
+
+.summary-value {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #667eea;
+  display: block;
+}
+
+.summary-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.summary-divider {
+  width: 2rpx;
+  height: 80rpx;
+  background: #e9ecef;
+}

@@ -1,0 +1,76 @@
+<view class="container">
+  <view class="header-bar">
+    <view class="level-tag">{{level}}</view>
+    <view class="progress-indicator">
+      <text>{{currentIndex + 1}}</text>/<text>{{words.length}}</text>
+    </view>
+    <view class="score-display">
+      <text class="correct-text">✓ {{correctCount}}</text>
+      <text class="wrong-text">✗ {{wrongCount}}</text>
+    </view>
+  </view>
+
+  <view class="progress-bar-full">
+    <view class="progress-fill-full" style="width: {{(currentIndex / words.length) * 100}}%"></view>
+  </view>
+
+  <view class="word-card" wx:if="{{currentWord && !isFinished}}">
+    <view class="word-text">{{currentWord.word}}</view>
+    <view class="reading-text" wx:if="{{currentWord.reading}}">{{currentWord.reading}}</view>
+    <view class="example-text" wx:if="{{currentWord.example}}">{{currentWord.example}}</view>
+  </view>
+
+  <view class="options-container" wx:if="{{!isFinished}}">
+    <view 
+      class="option-btn {{showResult ? (option === currentWord.meaning ? 'correct' : (option === selectedAnswer ? 'wrong' : '')) : ''}}"
+      wx:for="{{options}}"
+      wx:key="index"
+      bindtap="selectAnswer"
+      data-answer="{{option}}"
+    >
+      <view class="option-letter">{{['A', 'B', 'C', 'D'][index]}}</view>
+      <view class="option-text">{{option}}</view>
+      <view class="option-icon" wx:if="{{showResult && option === currentWord.meaning}}">✓</view>
+      <view class="option-icon wrong-icon" wx:if="{{showResult && option === selectedAnswer && option !== currentWord.meaning}}">✗</view>
+    </view>
+  </view>
+
+  <view class="result-overlay" wx:if="{{isFinished}}">
+    <view class="result-card">
+      <view class="result-icon">🎉</view>
+      <view class="result-title">学习完成！</view>
+      <view class="result-stats">
+        <view class="stat-row">
+          <text class="stat-label">正确数</text>
+          <text class="stat-value correct">{{sessionStats.correct}}</text>
+        </view>
+        <view class="stat-row">
+          <text class="stat-label">错误数</text>
+          <text class="stat-value wrong">{{sessionStats.wrong}}</text>
+        </view>
+        <view class="stat-row">
+          <text class="stat-label">正确率</text>
+          <text class="stat-value">{{sessionStats.total > 0 ? Math.round(sessionStats.correct / sessionStats.total * 100) : 0}}%</text>
+        </view>
+      </view>
+      <view class="result-actions">
+        <button class="primary-btn" bindtap="retryStudy">再学一次</button>
+        <button class="secondary-btn" bindtap="goToWrongQuestions" wx:if="{{sessionStats.wrong > 0}}">复习错题</button>
+        <button class="text-btn" bindtap="finishStudy">返回首页</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="next-btn-container" wx:if="{{showResult && !isFinished}}">
+    <button class="primary-btn next-btn" bindtap="nextQuestion">
+      {{currentIndex < words.length - 1 ? '下一题' : '查看结果'}}
+    </button>
+  </view>
+
+  <view class="result-tip" wx:if="{{showResult && !isFinished && currentWord}}">
+    <view class="tip-text" wx:if="{{isCorrect}}">太棒了！回答正确！</view>
+    <view class="tip-text wrong-tip" wx:else>
+      正确答案是：{{currentWord.meaning}}
+    </view>
+  </view>
+</view>

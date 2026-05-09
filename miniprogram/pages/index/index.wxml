@@ -1,0 +1,80 @@
+<view class="container">
+  <view class="header">
+    <view class="greeting">
+      <text class="greeting-text">你好，{{user.nickname}}</text>
+      <text class="streak-badge" wx:if="{{streak > 0}}">🔥 {{streak}}天连续</text>
+    </view>
+    <view class="level-indicator">
+      <text class="current-level">当前：N5级</text>
+    </view>
+  </view>
+
+  <view class="today-card card">
+    <view class="card-title">今日学习</view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{todayWords}}</text>
+        <text class="stat-label">学习词数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{todayCorrect}}</text>
+        <text class="stat-label">正确数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{todayRate}}%</text>
+        <text class="stat-label">正确率</text>
+      </view>
+    </view>
+    <button class="primary-btn start-btn" bindtap="goToStudy" data-level="N5">
+      开始学习
+    </button>
+  </view>
+
+  <view class="quick-actions">
+    <view class="action-item card" bindtap="goToWrongQuestions">
+      <view class="action-icon wrong-icon">❌</view>
+      <view class="action-info">
+        <text class="action-title">错题集</text>
+        <text class="action-count" wx:if="{{wrongCount > 0}}">{{wrongCount}}个待复习</text>
+        <text class="action-count" wx:else>暂无错题</text>
+      </view>
+      <text class="action-arrow">›</text>
+    </view>
+
+    <view class="action-item card" bindtap="goToLevels">
+      <view class="action-icon levels-icon">📚</view>
+      <view class="action-info">
+        <text class="action-title">等级选择</text>
+        <text class="action-count">切换学习级别</text>
+      </view>
+      <text class="action-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="progress-card card">
+    <view class="card-title">学习进度</view>
+    <view class="level-list">
+      <view class="level-item" wx:for="{{levelProgress}}" wx:key="id">
+        <view class="level-header">
+          <text class="level-name" style="color: {{item.id === 'N5' ? '#4facfe' : item.id === 'N4' ? '#43e97b' : item.id === 'N3' ? '#fa709a' : item.id === 'N2' ? '#f093fb' : '#ff9a9e'}}">{{item.id}}</text>
+          <text class="level-count">{{item.learned || 0}}/{{item.total}}</text>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{(item.learned / item.total * 100) || 0}}%; background: linear-gradient(90deg, {{item.id === 'N5' ? '#4facfe' : item.id === 'N4' ? '#43e97b' : item.id === 'N3' ? '#fa709a' : item.id === 'N2' ? '#f093fb' : '#ff9a9e'}} 0%, {{item.id === 'N5' ? '#00f2fe' : item.id === 'N4' ? '#38f9d7' : item.id === 'N3' ? '#fee140' : item.id === 'N2' ? '#f5576c' : '#fda085'}} 100%)"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="stats-summary card">
+    <view class="summary-item">
+      <text class="summary-value">{{totalLearned}}</text>
+      <text class="summary-label">累计学习</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-value">{{correctRate}}%</text>
+      <text class="summary-label">总正确率</text>
+    </view>
+  </view>
+</view>

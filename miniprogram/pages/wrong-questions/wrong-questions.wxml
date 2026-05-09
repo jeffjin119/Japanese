@@ -1,0 +1,83 @@
+<view class="container {{isReviewMode ? 'review-mode' : ''}}">
+  <block wx:if="{{!isReviewMode}}">
+    <view class="header-section">
+      <text class="page-title">错题集</text>
+      <text class="subtitle">温故而知新</text>
+    </view>
+
+    <view class="wrong-stats card" wx:if="{{wrongList.length > 0}}">
+      <view class="stats-info">
+        <text class="stats-number">{{wrongList.length}}</text>
+        <text class="stats-label">个待复习</text>
+      </view>
+      <button class="review-btn" bindtap="startReview">开始复习</button>
+    </view>
+
+    <view class="wrong-list" wx:if="{{wrongList.length > 0}}">
+      <view class="wrong-item card" wx:for="{{wrongList}}" wx:key="wordId">
+        <view class="word-info">
+          <text class="word-text">{{item.word}}</text>
+          <text class="reading-text">{{item.reading}}</text>
+        </view>
+        <view class="meaning-info">
+          <text class="meaning-text">{{item.meaning}}</text>
+        </view>
+        <view class="wrong-meta">
+          <text class="wrong-count">错误 {{item.wrongCount}} 次</text>
+          <button class="master-btn" bindtap="markMastered" data-wordid="{{item.wordId}}">已掌握</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{wrongList.length === 0}}">
+      <view class="empty-icon-large">🎉</view>
+      <text class="empty-title">太棒了！</text>
+      <text class="empty-text">暂无错题，继续保持！</text>
+      <button class="primary-btn" bindtap="goToStudy">去学习</button>
+    </view>
+  </block>
+
+  <block wx:if="{{isReviewMode}}">
+    <view class="review-container">
+      <view class="review-header">
+        <button class="exit-btn" bindtap="exitReview">退出</button>
+        <text class="review-progress">{{currentReviewIndex + 1}} / {{wrongList.length}}</text>
+        <text class="review-score">✓{{reviewStats.correct}} ✗{{reviewStats.wrong}}</text>
+      </view>
+
+      <view class="progress-bar-full">
+        <view class="progress-fill-full" style="width: {{(currentReviewIndex / wrongList.length) * 100}}%"></view>
+      </view>
+
+      <view class="review-word-card" wx:if="{{currentWord}}">
+        <text class="review-word-text">{{currentWord.word}}</text>
+        <text class="review-reading-text">{{currentWord.reading}}</text>
+      </view>
+
+      <view class="review-options">
+        <view 
+          class="review-option {{showResult ? (option === currentWord.meaning ? 'correct' : (option === selectedAnswer ? 'wrong' : '')) : ''}}"
+          wx:for="{{options}}"
+          wx:key="index"
+          bindtap="selectAnswer"
+          data-answer="{{option}}"
+        >
+          <text class="option-letter-small">{{['A', 'B', 'C', 'D'][index]}}</text>
+          <text class="option-meaning">{{option}}</text>
+        </view>
+      </view>
+
+      <view class="review-result-tip" wx:if="{{showResult}}">
+        <text class="{{isCorrect ? 'tip-correct' : 'tip-wrong'}}">
+          {{isCorrect ? '正确！' : '正确答案是：' + currentWord.meaning}}
+        </text>
+      </view>
+
+      <view class="review-next-btn" wx:if="{{showResult}}">
+        <button class="primary-btn full-btn" bindtap="nextQuestion">
+          {{currentReviewIndex < wrongList.length - 1 ? '下一题' : '完成复习'}}
+        </button>
+      </view>
+    </view>
+  </block>
+</view>

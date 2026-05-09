@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="header-section">
+    <text class="page-title">选择等级</text>
+    <text class="subtitle">循序渐进，高效学习</text>
+  </view>
+
+  <view class="level-grid">
+    <view 
+      class="level-card {{level.status}} {{level.id === 'N5' ? 'selected' : ''}}"
+      wx:for="{{levels}}"
+      wx:key="id"
+      bindtap="selectLevel"
+      data-level="{{item.id}}"
+    >
+      <view class="level-badge" style="background: {{item.color}}">
+        {{item.id}}
+      </view>
+      <view class="level-info">
+        <text class="level-name">{{item.name}}</text>
+        <text class="level-desc">{{item.description}}</text>
+      </view>
+      <view class="level-progress">
+        <view class="progress-bar-small">
+          <view class="progress-fill-small" style="width: {{item.progress}}%; background: {{item.color}}"></view>
+        </view>
+        <text class="progress-text">{{item.learned}}/{{item.total}}</text>
+      </view>
+      <view class="level-status-icon" wx:if="{{item.status === 'completed'}}">✓</view>
+      <view class="level-lock" wx:if="{{!item.canUnlock}}">🔒</view>
+    </view>
+  </view>
+</view>
