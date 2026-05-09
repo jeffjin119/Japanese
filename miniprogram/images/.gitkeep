@@ -1,0 +1,15 @@
+{
+  "hasLogin": true,
+  "userData": {
+    "openid": "demo_user",
+    "nickname": "日语学习者",
+    "avatar": "",
+    "totalWordsLearned": 0,
+    "correctRate": 0,
+    "joinDate": "2024-01-01T00:00:00.000Z",
+    "lastStudyDate": "2024-01-01",
+    "streak": 1,
+    "todayWords": 0,
+    "todayCorrect": 0
+  }
+}

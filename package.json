@@ -1,0 +1,18 @@
+{
+  "name": "japanese-word-learning",
+  "version": "1.0.0",
+  "description": "Japanese Vocabulary Learning Mini Program",
+  "scripts": {
+    "dev": "echo '请使用微信开发者工具打开项目'",
+    "test": "echo '请使用微信开发者工具测试项目'"
+  },
+  "keywords": [
+    "wechat",
+    "miniprogram",
+    "japanese",
+    "learning",
+    "vocabulary"
+  ],
+  "author": "",
+  "license": "MIT"
+}
